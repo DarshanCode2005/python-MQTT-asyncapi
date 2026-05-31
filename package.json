@@ -1,0 +1,35 @@
+{
+  "name": "python-mqtt-client-template",
+  "version": "0.0.1",
+  "description": "A template that generates a Python MQTT client using Paho-MQTT.",
+  "scripts": {
+    "test:broker": "docker start mosquitto 2>/dev/null || docker run -d --name mosquitto -p 1883:1883 eclipse-mosquitto",
+    "test:clean": "rimraf test/project/client.py",
+    "test:generate": "node scripts/generate.js",
+    "test:start": "python3 test/project/test.py",
+    "pretest": "npm run test:broker",
+    "test": "npm run test:clean && npm run test:generate && npm run test:start",
+    "generate": "node scripts/generate.js"
+  },
+  "generator": {
+    "apiVersion": "v3",
+    "generator": ">=2.0.0 <4.0.0",
+    "supportedProtocols": [
+      "mqtt"
+    ],
+    "parameters": {
+      "server": {
+        "description": "The server you want to use in the generated code.",
+        "required": true
+      }
+    }
+  },
+  "dependencies": {
+    "@asyncapi/generator-react-sdk": "^1.1.3"
+  },
+  "devDependencies": {
+    "@asyncapi/cli": "^2.16.1",
+    "@asyncapi/generator": "^3.2.1",
+    "rimraf": "^5.0.0"
+  }
+}
